@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Discover thoughtfully made everyday essentials at Nook & Needle."
+    />
+    <meta name="theme-color" content="#f7f6f2" />
+    <title>Nook & Needle — Everyday, considered</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">A little something extra: free shipping over $75</div>
+
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="Nook and Needle home">nook<span>&</span>needle</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#shop">Shop all</a>
+        <a href="#shop" data-nav-category="Home">Home</a>
+        <a href="#shop" data-nav-category="Accessories">Accessories</a>
+        <a href="#story">Our story</a>
+      </nav>
+      <button class="cart-trigger" type="button" aria-label="Open shopping bag">
+        Bag <span class="cart-count" aria-live="polite">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Good things, made to last</p>
+          <h1 id="hero-title">A softer kind<br />of everyday.</h1>
+          <p>Thoughtful pieces for slow mornings, well-loved spaces, and all the little moments in between.</p>
+          <a class="button button-dark" href="#shop">Find your everyday <span aria-hidden="true">↗</span></a>
+          <div class="hero-note"><span class="note-mark">✳</span> Made with care. Kept for years.</div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Warm, sunlit living room with a cozy chair and houseplants">
+          <div class="sun"></div>
+          <div class="arch"></div>
+          <div class="plant plant-one"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="side-table"></div>
+          <div class="vase"></div>
+          <div class="chair"><div class="chair-back"></div><div class="chair-seat"></div><div class="chair-leg left"></div><div class="chair-leg right"></div></div>
+          <div class="rug"></div>
+          <span class="art-caption">A little room to breathe.</span>
+        </div>
+        <div class="hero-index">01 <span>—</span> 03</div>
+      </section>
+
+      <section class="values" aria-label="Our values">
+        <p><span>✳</span> Small-batch, always</p>
+        <p><span>✳</span> Kind to the planet</p>
+        <p><span>✳</span> Made for real life</p>
+        <p><span>✳</span> A joy to give</p>
+      </section>
+
+      <section class="shop-section" id="shop" aria-labelledby="shop-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The good stuff</p>
+            <h2 id="shop-title">Meet your new favourites.</h2>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Search products</span>
+            <input id="product-search" type="search" placeholder="Find something..." autocomplete="off" />
+            <span aria-hidden="true">⌕</span>
+          </label>
+        </div>
+        <div class="shop-controls">
+          <div class="category-list" role="group" aria-label="Filter products by category">
+            <button class="category-button active" type="button" data-category="All" aria-pressed="true">Everything <span>06</span></button>
+            <button class="category-button" type="button" data-category="Home" aria-pressed="false">For the home</button>
+            <button class="category-button" type="button" data-category="Accessories" aria-pressed="false">Little extras</button>
+          </div>
+          <label class="sort-control">Sort by
+            <select id="sort-products" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No little treasures found. Try another search.</p>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-image" role="img" aria-label="Soft neutral textiles and natural materials"></div>
+        <div class="story-copy">
+          <p class="eyebrow">A note from us</p>
+          <h2>Fewer things.<br />More feeling.</h2>
+          <p>We believe the things you live with should feel as good as they look. So we work with good people, honest materials, and a little extra thought in every detail.</p>
+          <a class="text-link" href="#shop">A bit more about us <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="newsletter" aria-labelledby="newsletter-title">
+        <p class="eyebrow">A good thing in your inbox</p>
+        <h2 id="newsletter-title">Notes, not noise.</h2>
+        <p>New things, thoughtful reads, and the occasional little treat. No clutter.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <label class="sr-only" for="email-address">Your email address</label>
+          <input id="email-address" name="email" type="email" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe to newsletter">Count me in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="form-message" id="form-message" role="status"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="#">nook<span>&</span>needle</a>
+      <p>Good things for the everyday.</p>
+      <span>© <span id="current-year"></span> Nook & Needle</span>
+    </footer>
+
+    <div class="overlay" id="cart-overlay" hidden>
+      <button class="overlay-backdrop" type="button" aria-label="Close shopping bag"></button>
+      <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="cart-heading">
+          <div><p class="eyebrow">Your good things</p><h2 id="cart-title">Shopping bag <span class="cart-count">0</span></h2></div>
+          <button class="close-cart" type="button" aria-label="Close shopping bag">×</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-empty" id="cart-empty"><span>✳</span><p>Your bag is taking a little breather.</p><button class="text-link continue-shopping" type="button">Have a look around →</button></div>
+        <div class="cart-footer" id="cart-footer" hidden>
+          <div class="subtotal"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+          <p>Shipping and any applicable taxes are calculated at checkout.</p>
+          <button class="button button-dark checkout-button" type="button">Continue to checkout <span aria-hidden="true">↗</span></button>
+        </div>
+      </aside>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
